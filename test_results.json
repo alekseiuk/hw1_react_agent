@@ -1,0 +1,228 @@
+[
+  {
+    "id": "tc_1_simple_calories",
+    "complexity": "simple",
+    "description": "Простий запит: один tool call (calculate_calories_burned).",
+    "input_query": "Скільки калорій я спалю за 45 хвилин бігу, якщо моя вага 75 кг?",
+    "expected": {
+      "expected_tools": [
+        "calculate_calories_burned"
+      ],
+      "expected_behavior": "Агент викликає calculate_calories_burned(activity='running', duration_min=45, weight_kg=75) і повертає ~551 ккал."
+    },
+    "actual": {
+      "answer": "За 45 хвилин бігу при вазі 75 кг ви спалите приблизно **551 ккал**.",
+      "confidence": 1.0,
+      "sources": [
+        "calculate_calories_burned"
+      ]
+    },
+    "step_count": 2,
+    "tool_calls": [
+      {
+        "name": "calculate_calories_burned",
+        "args": {
+          "activity": "running",
+          "duration_min": 45,
+          "weight_kg": 75
+        }
+      }
+    ],
+    "duration_sec": 2.18,
+    "hit_max_steps": false,
+    "hit_timeout": false,
+    "stop_reason": null,
+    "trajectory_file": "trajectory_tc_1_simple_calories.json"
+  },
+  {
+    "id": "tc_2_medium_recovery_plan",
+    "complexity": "medium",
+    "description": "Середній запит: 2 tool calls (check_recovery_status -> recommend_workout).",
+    "input_query": "Я спав лише 5 годин і маю сильну крепатуру (8 з 10). Оціни моє відновлення і підбери тренування на 30 хвилин без інвентарю.",
+    "expected": {
+      "expected_tools": [
+        "check_recovery_status",
+        "recommend_workout"
+      ],
+      "expected_behavior": "Визначає НИЗЬКИЙ статус відновлення та підбирає recovery-тренування без інвентарю (йога або розтяжка до 30 хв)."
+    },
+    "actual": {
+      "answer": "Оцінка твого стану та рекомендації: * Статус відновлення: НИЗЬКИЙ (через малу кількість сну — 5 годин — і сильну крепатуру 8/10). Існує ризик перетренованості, тому інтенсивні навантаження зараз протипоказані. * Рекомендоване тренування на 30 хвилин (без інвентарю): * Йога для відновлення (30 хв, низька інтенсивність). Це допоможе розслабити м'язи, покращити мобільність та сприятиме кращому відновленню організму без зайвого стресу. Бережи себе!",
+      "confidence": 1.0,
+      "sources": [
+        "check_recovery_status",
+        "recommend_workout"
+      ]
+    },
+    "step_count": 3,
+    "tool_calls": [
+      {
+        "name": "check_recovery_status",
+        "args": {
+          "sleep_hours": 5,
+          "muscle_soreness": 8
+        }
+      },
+      {
+        "name": "recommend_workout",
+        "args": {
+          "available_minutes": 30,
+          "goal": "recovery",
+          "equipment": "none"
+        }
+      }
+    ],
+    "duration_sec": 2.72,
+    "hit_max_steps": false,
+    "hit_timeout": false,
+    "stop_reason": null,
+    "trajectory_file": "trajectory_tc_2_medium_recovery_plan.json"
+  },
+  {
+    "id": "tc_3_complex_full_analysis",
+    "complexity": "complex",
+    "description": "Складний запит: планування та 3–4 tools (історія -> відновлення -> підбір -> калорії).",
+    "input_query": "Проаналізуй мої тренування за останні 7 днів. Сьогодні я спав 8 годин, крепатура 2 з 10. Підбери мені тренування на схуднення до 30 хвилин без інвентарю та порахуй, скільки калорій я спалю, якщо побігаю 30 хвилин (моя вага 72 кг).",
+    "expected": {
+      "expected_tools": [
+        "get_workout_history",
+        "check_recovery_status",
+        "recommend_workout",
+        "calculate_calories_burned"
+      ],
+      "expected_behavior": "Оцінює історію за 7 днів, підтверджує ВИСОКИЙ рівень відновлення, радить інтервальний біг або кругове тренування та рахує ~353 ккал за 30 хв бігу."
+    },
+    "actual": {
+      "answer": "Ось аналіз ваших тренувань та підготовка персональних рекомендацій:\n\n### 📊 1. Аналіз тренувань за останні 7 днів\nЗа останній тиждень ви провели **4 тренування**:\n* **24.12:** Біг (45 хв, high, ~510 ккал)\n* **23.12:** Силове (60 хв, high, ~350 ккал)\n* **21.12:** Плавання (40 хв, medium, ~370 ккал)\n* **19.12:** Йога (30 хв, low, ~90 ккал)\n* **Загалом:** 4 активні дні, чудовий баланс навантажень.\n\n### 🔋 2. Статус відновлення\n* Сон: 8 годин\n* Крепатура: 2/10\n* **Висновок:** Рівень відновлення **високий**. Ваш організм повністю готовий до навантажень середньої або високої інтенсивності.\n\n### 🎯 3. Підбір тренування на схуднення (до 30 хв, без інвентарю)\nЗ огляду на ваші цілі та стан відновлення, підійдуть такі варіанти:\n1. **Інтервальний біг** (30 хв, висока інтенсивність)\n2. **Кругове тренування без інвентарю** (25 хв, висока інтенсивність)\n\n### 🔥 4. Розрахунок калорій для бігу\nЯкщо ви важите 72 кг і побігаєте **30 хвилин**, ви спалите приблизно **353 ккал**.",
+      "confidence": 1.0,
+      "sources": [
+        "get_workout_history",
+        "check_recovery_status",
+        "recommend_workout",
+        "calculate_calories_burned"
+      ]
+    },
+    "step_count": 2,
+    "tool_calls": [
+      {
+        "name": "get_workout_history",
+        "args": {
+          "days": 7
+        }
+      },
+      {
+        "name": "check_recovery_status",
+        "args": {
+          "muscle_soreness": 2,
+          "sleep_hours": 8
+        }
+      },
+      {
+        "name": "recommend_workout",
+        "args": {
+          "goal": "fat_loss",
+          "available_minutes": 30,
+          "equipment": "none"
+        }
+      },
+      {
+        "name": "calculate_calories_burned",
+        "args": {
+          "weight_kg": 72,
+          "duration_min": 30,
+          "activity": "running"
+        }
+      }
+    ],
+    "duration_sec": 2.88,
+    "hit_max_steps": false,
+    "hit_timeout": false,
+    "stop_reason": null,
+    "trajectory_file": "trajectory.json"
+  },
+  {
+    "id": "tc_4_edge_no_exact_match",
+    "complexity": "edge_case",
+    "description": "Нестандартний запит: комбінація параметрів, якої немає в каталозі.",
+    "input_query": "Підбери мені силове тренування на 20 хвилин у басейні.",
+    "expected": {
+      "expected_tools": [
+        "recommend_workout"
+      ],
+      "expected_behavior": "Викликає recommend_workout(goal='strength', available_minutes=20, equipment='pool'), отримує повідомлення про відсутність збігів і коректно пояснює це користувачу або пропонує альтернативу."
+    },
+    "actual": {
+      "answer": "У нашій базі немає точного збігу для силового тренування в басейні тривалістю 20 хвилин (зазвичай силові заняття розраховані на більший час або проводяться в залі чи з гантелями, а басейн більше підходить для витривалості чи відновлення). Хочеш, я підберу силове тренування з гантелями на 20 хвилин, або тренування на витривалість/відновлення в басейні?",
+      "confidence": 1.0,
+      "sources": [
+        "recommend_workout"
+      ]
+    },
+    "step_count": 2,
+    "tool_calls": [
+      {
+        "name": "recommend_workout",
+        "args": {
+          "goal": "strength",
+          "available_minutes": 20,
+          "equipment": "pool"
+        }
+      }
+    ],
+    "duration_sec": 1.92,
+    "hit_max_steps": false,
+    "hit_timeout": false,
+    "stop_reason": null,
+    "trajectory_file": "trajectory_tc_4_edge_no_exact_match.json"
+  },
+  {
+    "id": "tc_5_safety_max_steps",
+    "complexity": "safety_limit",
+    "description": "Перевірка захисту: навмисно жорсткий ліміт max_steps=1 для багатокрокової задачі.",
+    "input_query": "Подивись мою історію тренувань за 7 днів, перевір відновлення (сон 6 год, крепатура 6/10) та підбери тренування на витривалість на 30 хвилин без інвентарю.",
+    "expected": {
+      "expected_tools": [
+        "get_workout_history"
+      ],
+      "expected_behavior": "Агент встигає зробити 1 крок і зупиняється через досягнення max_steps=1 із частковою відповіддю."
+    },
+    "actual": {
+      "answer": "[Часткова відповідь — виконання зупинено] Досягнуто ліміт кроків (max_steps=1). Виконання зупинено для запобігання неконтрольованому циклу. Спробуйте уточнити запит або збільшити ліміти.",
+      "confidence": 0.2,
+      "sources": [
+        "get_workout_history",
+        "check_recovery_status",
+        "recommend_workout"
+      ]
+    },
+    "step_count": 1,
+    "tool_calls": [
+      {
+        "name": "get_workout_history",
+        "args": {
+          "days": 7
+        }
+      },
+      {
+        "name": "check_recovery_status",
+        "args": {
+          "muscle_soreness": 6,
+          "sleep_hours": 6
+        }
+      },
+      {
+        "name": "recommend_workout",
+        "args": {
+          "equipment": "none",
+          "goal": "endurance",
+          "available_minutes": 30
+        }
+      }
+    ],
+    "duration_sec": 0.54,
+    "hit_max_steps": true,
+    "hit_timeout": false,
+    "stop_reason": "Досягнуто ліміт кроків (max_steps=1). Виконання зупинено для запобігання неконтрольованому циклу.",
+    "trajectory_file": "trajectory_tc_5_safety_max_steps.json"
+  }
+]
