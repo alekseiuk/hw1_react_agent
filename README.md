@@ -26,7 +26,7 @@
 
 1. Клонувати репозиторій:
    ```bash
-   git clone <repo-url>
+   git clone https://github.com/alekseiuk/hw1_react_agent.git
    ```
 
 2. Перейти в директорію:
